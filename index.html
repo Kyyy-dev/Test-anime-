@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>YNDX - Mobile Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+  <!-- ============ HALAMAN LOGIN ============ -->
+  <div class="login-container" id="loginBox">
+    <div class="login-logo-area">
+      <div class="logo-ring"></div>
+      <h2 class="login-brand">YNDX</h2>
+    </div>
+    <p class="login-sub">Mobile Portal v2.4</p>
+    <form id="loginForm" onsubmit="validateLogin(event)" autocomplete="off">
+      <div class="input-group">
+        <i class="fa-solid fa-user input-icon"></i>
+        <input type="text" id="username" required autocomplete="off" placeholder=" ">
+        <label for="username">Username</label>
+        <div class="error-msg" id="errorUsn"><i class="fa-solid fa-triangle-exclamation"></i> Username tidak valid atau terlalu pendek!</div>
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock input-icon"></i>
+        <input type="password" id="password" required maxlength="8" placeholder=" ">
+        <label for="password">Password</label>
+        <div class="error-msg" id="errorPw"><i class="fa-solid fa-triangle-exclamation"></i> Wajib 8 karakter (Besar, kecil, angka, simbol).</div>
+      </div>
+      <button type="submit" class="btn-login">
+        <span>MASUK</span>
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </button>
+    </form>
+    <div class="login-footer-note">DALAM TAHAP UJI COBA &bull; KyyDev &copy; 2026</div>
+  </div>
+
+  <!-- ============ SCREEN LOADING ============ -->
+  <div class="success-screen" id="successBox">
+    <div class="spinner-wrap">
+      <div class="spinner-outer"></div>
+      <div class="spinner-inner"></div>
+      <div class="spinner-dot"></div>
+    </div>
+    <h3>LOGIN BERHASIL</h3>
+    <p>Menyiapkan dashboard Anda...</p>
+  </div>
+
+  <!-- ============ DASHBOARD UTAMA ============ -->
+  <div class="dashboard-view" id="dashboardBox">
+
+    <div class="dashboard-content" id="dashContent">
+
+      <!-- PAGE 1: PANEL UTAMA -->
+      <div class="section-page" id="page1">
+
+        <!-- Showcase Banner dengan Video BG -->
+        <div class="main-showcase-box">
+          <video id="dashVideo" class="bg-video-render" autoplay muted loop playsinline>
+            <source src="name.mp4" type="video/mp4">
+          </video>
+          <div class="showcase-overlay"></div>
+
+          <div class="inner-header">
+            <button class="menu-trigger-btn" onclick="toggleDropdown(event)" aria-label="Menu">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="dashboard-title">YNDX</h1>
+            <div class="header-badge">BETA</div>
+
+            <div class="dropdown-menu" id="dropdownMenu">
+              <a href="#" onclick="showSettingsPopup()"><i class="fa-solid fa-gear"></i><span>Pengaturan</span></a>
+              <a href="#" onclick="showProfilePopup()"><i class="fa-solid fa-user"></i><span>Profil Anda</span></a>
+              <div class="dropdown-divider"></div>
+              <a href="#" onclick="logout()" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></a>
+            </div>
+          </div>
+
+          <div class="showcase-footer">
+            <span class="showcase-badge-live"><span class="live-dot"></span>LIVE</span>
+            <span class="showcase-user-tag"><i class="fa-solid fa-circle-user"></i> <span id="showcaseUser">-</span></span>
+          </div>
+        </div>
+
+        <!-- Tab Selector -->
+        <div class="selection-box">
+          <div class="tab-item active" id="tabWA" onclick="switchTab('whatsapp')">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </div>
+          <div class="tab-item" id="tabGroup" onclick="switchTab('group')">
+            <i class="fa-solid fa-people-group"></i> WA Group
+          </div>
+        </div>
+
+        <!-- Form Area -->
+        <div class="form-container">
+
+          <div id="dynamicInputArea" class="field-wrapper">
+            <label class="field-label" id="inputLabel"><i class="fa-solid fa-phone"></i> Nomor WhatsApp</label>
+            <input type="text" id="dynamicInput" placeholder="Contoh: 628123456xxx" autocomplete="off" inputmode="numeric">
+          </div>
+
+          <div id="selectMenuWrapper" class="custom-select-wrapper">
+            <label class="field-label"><i class="fa-solid fa-list-check"></i> Pilihan Fitur WhatsApp</label>
+            <div class="select-box-trigger" id="selectedMenuDisplay" onclick="toggleSelectDropdown(event, 'whatsapp')">
+              <span>-- Pilih Fitur Menu --</span>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <div class="select-options-list" id="selectOptionsList">
+              <div class="select-option-item" onclick="selectFitur('CRS IOS')"><i class="fa-brands fa-apple"></i> CRS IOS</div>
+              <div class="select-option-item" onclick="selectFitur('CRS ANDRO')"><i class="fa-brands fa-android"></i> CRS ANDRO</div>
+              <div class="select-option-item" onclick="selectFitur('CRS INV')"><i class="fa-solid fa-envelope-open-text"></i> CRS INV</div>
+              <div class="select-option-item" onclick="selectFitur('CRS SPM')"><i class="fa-solid fa-paper-plane"></i> CRS SPM</div>
+              <div class="select-option-item" onclick="selectFitur('FC')"><i class="fa-solid fa-bolt"></i> FC</div>
+              <div class="select-option-item" onclick="selectFitur('DELAY')"><i class="fa-solid fa-hourglass-half"></i> DELAY</div>
+            </div>
+          </div>
+
+          <div id="selectGroupMenuWrapper" class="custom-select-wrapper" style="display: none;">
+            <label class="field-label"><i class="fa-solid fa-list-check"></i> Pilihan Fitur Group</label>
+            <div class="select-box-trigger" id="selectedGroupMenuDisplay" onclick="toggleSelectDropdown(event, 'group')">
+              <span>-- Pilih Fitur Group --</span>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+            <div class="select-options-list" id="selectGroupOptionsList">
+              <div class="select-option-item" onclick="selectFiturGroup('SPM VC')"><i class="fa-solid fa-video"></i> SPM VC</div>
+              <div class="select-option-item" onclick="selectFiturGroup('SPM TELP')"><i class="fa-solid fa-phone-volume"></i> SPM TELP</div>
+              <div class="select-option-item" onclick="selectFiturGroup('SPM LINK BKP')"><i class="fa-solid fa-link"></i> SPM LINK BKP</div>
+              <div class="select-option-item" onclick="selectFiturGroup('DLY GROUP')"><i class="fa-solid fa-hourglass"></i> DLY GROUP</div>
+              <div class="select-option-item" onclick="selectFiturGroup('CRS KE SEMUA MMBR')"><i class="fa-solid fa-users"></i> CRS KE SEMUA MMBR</div>
+            </div>
+          </div>
+
+          <button class="btn-confirm" id="konfirmBtn" onclick="handleKonfirm(event)">
+            <i class="fa-solid fa-paper-plane"></i> Konfirmasi
+          </button>
+        </div>
+
+        <div class="watermark-text">DALAM TAHAP UJI COBA</div>
+      </div>
+
+      <!-- PAGE 2: TOOLS -->
+      <div class="section-page" id="page2">
+
+        <div class="tools-header-clone">
+          <div class="tools-title-tag">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <h1 class="dashboard-title">TOOLS</h1>
+          </div>
+        </div>
+
+        <!-- TOOLS GRID 2 KOLOM -->
+        <div class="tools-card-grid">
+
+          <div class="tool-card-item" onclick="openSecretGameMenu()">
+            <div class="tool-card-icon cyan"><i class="fa-solid fa-gamepad"></i></div>
+            <span class="tool-card-text">Game Offline</span>
+            <span class="tool-card-desc">10 game tersedia</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openDevicePanel()">
+            <div class="tool-card-icon purple"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <span class="tool-card-text">Device Info</span>
+            <span class="tool-card-desc">Scan perangkat</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openNetworkPanel()">
+            <div class="tool-card-icon green"><i class="fa-solid fa-gauge-high"></i></div>
+            <span class="tool-card-text">Cek Koneksi</span>
+            <span class="tool-card-desc">Analisis jaringan</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openQrPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#00b4d8;"><i class="fa-solid fa-qrcode"></i></div>
+            <span class="tool-card-text">QR Generator</span>
+            <span class="tool-card-desc">Buat & download QR</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openSosmedPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;"><i class="fa-solid fa-photo-film"></i></div>
+            <span class="tool-card-text">Social Media DL</span>
+            <span class="tool-card-desc">IG, YouTube, TikTok</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openCekNomorPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#1a472a,#2d6a4f,#52b788);color:#a8e6cf;"><i class="fa-solid fa-sim-card"></i></div>
+            <span class="tool-card-text">Cek Nomor HP</span>
+            <span class="tool-card-desc">Info operator & lokasi</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openCekIpPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#0d1b2a,#1b3a5c,#00b4d8);color:#90e0ef;"><i class="fa-solid fa-network-wired"></i></div>
+            <span class="tool-card-text">Cek IP Address</span>
+            <span class="tool-card-desc">IP publik & ISP</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openCuacaPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#0f4c75,#1b6ca8,#f6d365);color:#ffe066;"><i class="fa-solid fa-cloud-sun"></i></div>
+            <span class="tool-card-text">Cek Cuaca</span>
+            <span class="tool-card-desc">Real-time per kota</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openTopUpPanel()">
+            <div class="tool-card-icon pink"><i class="fa-solid fa-circle-dollar-to-slot"></i></div>
+            <span class="tool-card-text">Top Up Game</span>
+            <span class="tool-card-desc">Isi saldo favorit</span>
+          </div>
+
+          <div class="tool-card-item" onclick="showComingSoon('Donasi')">
+            <div class="tool-card-icon orange"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <span class="tool-card-text">Donasi</span>
+            <span class="tool-card-desc">Dukung developer</span>
+          </div>
+
+          <div class="tool-card-item" onclick="showSupportPopup()">
+            <div class="tool-card-icon blue"><i class="fa-solid fa-headset"></i></div>
+            <span class="tool-card-text">Support</span>
+            <span class="tool-card-desc">Lapor bug & kendala</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openFakeChatPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#075e54,#128c7e,#25d366);color:#fff;"><i class="fa-brands fa-whatsapp"></i></div>
+            <span class="tool-card-text">Fake Chat</span>
+            <span class="tool-card-desc">Buat chat palsu by ikyy</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openBarcodeScanPanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);color:#e94560;"><i class="fa-solid fa-barcode"></i></div>
+            <span class="tool-card-text">Scan Barcode</span>
+            <span class="tool-card-desc">Scan QR & barcode</span>
+          </div>
+
+          <div class="tool-card-item" onclick="openAnimePanel()">
+            <div class="tool-card-icon" style="background:linear-gradient(135deg,#1a0a2e,#4a0080,#ff00ff);color:#ffccff;"><i class="fa-solid fa-tv"></i></div>
+            <span class="tool-card-text">Anime Stream</span>
+            <span class="tool-card-desc">Nonton anime gratis</span>
+          </div>
+        </div>
+
+        <div class="tools-version-note">v2.4.0-Beta &bull; Build 2026.06.05</div>
+      </div>
+
+      <!-- PAGE 3: PROFIL & STATISTIK -->
+      <div class="section-page" id="page3" style="overflow-y:auto;padding:0 0 90px;align-items:center;">
+
+        <!-- Cover Banner -->
+        <div class="p3-cover-banner" style="margin:0;border-radius:0;width:100%;max-width:100%;"></div>
+
+        <!-- Avatar + Name (overlapping cover) -->
+        <div class="p3-hero-card" style="margin:0;width:100%;max-width:100%;">
+          <div class="p3-avatar" id="p3Avatar">?</div>
+          <div class="p3-hero-info">
+            <div class="p3-name" id="p3Name">—</div>
+            <div class="p3-username" id="p3Username">@—</div>
+            <div class="p3-role-badge" id="p3RoleBadge">🙂 Member</div>
+          </div>
+        </div>
+
+        <!-- Info Grid: 4 stats in one row -->
+        <div class="p3-info-grid" style="margin:14px 14px 0;width:calc(100% - 28px);">
+          <div class="p3-info-card">
+            <div class="p3-info-icon" style="color:var(--cyan);"><i class="fa-solid fa-calendar-plus"></i></div>
+            <div class="p3-info-label">Bergabung</div>
+            <div class="p3-info-val" id="p3JoinDate">—</div>
+          </div>
+          <div class="p3-info-card">
+            <div class="p3-info-icon" style="color:var(--green);"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div class="p3-info-label">Sesi</div>
+            <div class="p3-info-val" id="p3StatSession">00:00</div>
+          </div>
+          <div class="p3-info-card">
+            <div class="p3-info-icon" style="color:var(--orange);"><i class="fa-solid fa-paper-plane"></i></div>
+            <div class="p3-info-label">Submit</div>
+            <div class="p3-info-val" id="p3StatSubmit">0</div>
+          </div>
+          <div class="p3-info-card">
+            <div class="p3-info-icon" style="color:var(--magenta);"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="p3-info-label">Akses</div>
+            <div class="p3-info-val" id="p3AccessLevel">—</div>
+          </div>
+        </div>
+
+        <!-- Privileges -->
+        <div class="p3-section-label" style="width:100%;padding-left:14px;"><i class="fa-solid fa-key"></i> Hak Akses & Fitur</div>
+        <div class="p3-privileges-list" id="p3Privileges" style="width:calc(100% - 28px);"></div>
+
+        <!-- Activity Log -->
+        <div class="p3-section-label" style="width:100%;padding-left:14px;margin-top:6px;"><i class="fa-solid fa-list-check"></i> Log Aktivitas</div>
+        <div class="p3-activity-card" id="p3ActivityLog" style="width:calc(100% - 28px);"></div>
+
+        <!-- Action buttons -->
+        <div class="p3-action-row" style="width:calc(100% - 28px);">
+          <button class="p3-action-btn p3-btn-profile" onclick="showProfilePopup()">
+            <i class="fa-solid fa-user-pen"></i> Edit Profil
+          </button>
+          <button class="p3-action-btn p3-btn-logout" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> Keluar
+          </button>
+        </div>
+
+        <div class="tools-version-note" style="margin-top:16px;">YNDX v2.4.0-Beta &bull; KyyDev © 2026</div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="dashboard-footer">
+      <div class="footer-user">
+        <i class="fa-solid fa-circle-user"></i>
+        <span id="displayUser">guest</span>
+      </div>
+      <div id="footerRoleBadge" style="font-size:0.7rem;font-weight:700;color:#8892a4;"></div>
+      <div class="footer-year">2026</div>
+    </div>
+
+    <!-- Nav Buttons -->
+    <div class="nav-bottom-right">
+      <button class="nav-btn" title="Halaman Atas" onclick="scrollNavUp()">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+      <button class="nav-btn" title="Halaman Bawah" onclick="scrollNavDown()">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+
+    <!-- Page Indicator -->
+    <div class="page-indicator">
+      <span class="page-dot active" id="dot1" onclick="scrollToPage(1)"></span>
+      <span class="page-dot" id="dot2" onclick="scrollToPage(2)"></span>
+      <span class="page-dot" id="dot3" onclick="scrollToPage(3)"></span>
+    </div>
+
+  </div>
+
+
+  <!-- ============ GAME MENU OVERLAY ============ -->
+  <div class="secret-game-overlay" id="secretGameMenuPage">
+    <div class="game-top-bar">
+      <button class="game-back-btn" onclick="closeSecretGameMenu()">
+        <i class="fa-solid fa-arrow-left"></i> Kembali
+      </button>
+    </div>
+    <div class="game-menu-header">
+      <h1>GAME OFFLINE</h1>
+      <p>Pilih game untuk dimainkan</p>
+    </div>
+    <div class="tools-grid-box game-selection-grid">
+      <div class="tool-list-item" onclick="playGame('tictactoe')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap cyan"><i class="fa-solid fa-table-cells-large"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Tic Tac Toe AI</span>
+            <span class="tool-desc">4 level kesulitan</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('neoncatch')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap purple"><i class="fa-solid fa-circle-dot"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Neon Catch Pro</span>
+            <span class="tool-desc">Tangkap bola neon!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('snake')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap green"><i class="fa-solid fa-worm"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Snake Neon</span>
+            <span class="tool-desc">Klasik snake game!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('wordguess')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap orange"><i class="fa-solid fa-spell-check"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Word Guess</span>
+            <span class="tool-desc">Tebak kata 5 huruf</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('flappy')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#e94560;"><i class="fa-solid fa-dove"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Flappy Neon</span>
+            <span class="tool-desc">Terbangkan burung neon!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('memory')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap" style="background:linear-gradient(135deg,#2d1b69,#11998e,#38ef7d);color:#fff;"><i class="fa-solid fa-brain"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Memory Match</span>
+            <span class="tool-desc">Temukan pasangan kartu!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('breakout')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap" style="background:linear-gradient(135deg,#0a0a2e,#1a0050,#7b00d4);color:#e040fb;"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Neon Breakout</span>
+            <span class="tool-desc">Hancurkan semua blok!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('dodge')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap" style="background:linear-gradient(135deg,#1a0a00,#5c2800,#ff6b00);color:#ffd180;"><i class="fa-solid fa-person-running"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Dodge Rush</span>
+            <span class="tool-desc">Hindari semua rintangan!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('numguess')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap" style="background:linear-gradient(135deg,#001a33,#004080,#0080ff);color:#80cfff;"><i class="fa-solid fa-hashtag"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Number Guess</span>
+            <span class="tool-desc">Tebak angka 1-100!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+      <div class="tool-list-item" onclick="playGame('colorblast')">
+        <div class="tool-left-side">
+          <div class="tool-icon-wrap" style="background:linear-gradient(135deg,#1a001a,#4d004d,#cc00cc);color:#ff80ff;"><i class="fa-solid fa-palette"></i></div>
+          <div class="tool-info">
+            <span class="tool-text">Color Blast</span>
+            <span class="tool-desc">Cocokkan warna secepat kilat!</span>
+          </div>
+        </div>
+        <i class="fa-solid fa-play arrow-indicator"></i>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ GAME TIC TAC TOE ============ -->
+  <div class="game-play-screen" id="screenTicTacToe">
+    <div class="game-top-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('tictactoe')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+      <div class="game-difficulty-wrapper">
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="impossible">Impossible</option>
+        </select>
+      </div>
+    </div>
+    <div class="game-embed-container">
+      <h2><i class="fa-solid fa-table-cells-large"></i> Tic Tac Toe AI</h2>
+      <div id="status" class="game-status">Giliran Kamu (X)</div>
+      <div class="board" id="board"></div>
+      <div class="stats">
+        <div class="stat-box win-box">
+          <span class="stat-emoji">🏆</span>
+          <span class="stat-label">Menang</span>
+          <span id="win" class="stat-value">0</span>
+        </div>
+        <div class="stat-box draw-box">
+          <span class="stat-emoji">🤝</span>
+          <span class="stat-label">Seri</span>
+          <span id="draw" class="stat-value">0</span>
+        </div>
+        <div class="stat-box lose-box">
+          <span class="stat-emoji">💀</span>
+          <span class="stat-label">Kalah</span>
+          <span id="lose" class="stat-value">0</span>
+        </div>
+      </div>
+      <button class="btn-reset-game" onclick="resetGame()">
+        <i class="fa-solid fa-rotate-right"></i> Main Lagi
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ============ GAME NEON CATCH ============ -->
+  <div class="game-play-screen catch-game-body" id="screenNeonCatch">
+    <div class="game-top-bar inline-catch-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('neoncatch')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div id="gameCatchArea">
+      <div class="ui-catch">
+        <div>⭐ <span id="score">0</span></div>
+        <div>🏆 <span id="highscore">0</span></div>
+      </div>
+      <div class="player-catch" id="playerCatch"></div>
+      <div class="gameover-catch" id="gameoverCatch">
+        <h1>GAME OVER</h1>
+        <p>Skor Akhir: <span id="finalscore">0</span></p>
+        <button class="btn-reset-game" onclick="restartCatchGame()">
+          <i class="fa-solid fa-rotate-right"></i> Main Lagi
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ GAME SNAKE ============ -->
+  <div class="game-play-screen catch-game-body" id="screenSnake">
+    <div class="game-top-bar inline-catch-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('snake')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div id="snakeGameArea" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding-top:60px;">
+      <div style="display:flex;justify-content:space-between;width:300px;margin-bottom:10px;">
+        <span style="color:var(--cyan);font-weight:700;">⭐ Skor: <span id="snakeScore">0</span></span>
+        <span style="color:var(--magenta);font-weight:700;">🏆 Best: <span id="snakeHigh">0</span></span>
+      </div>
+      <canvas id="snakeCanvas" width="300" height="300" style="border:2px solid var(--cyan);border-radius:12px;background:#07080f;box-shadow:0 0 20px rgba(0,229,255,0.2);"></canvas>
+      <div id="snakeOverlay" style="display:none;text-align:center;margin-top:16px;">
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="snakeMsg">Game Over!</p>
+        <button class="btn-reset-game" style="margin-top:10px;" onclick="startSnakeGame()"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;">
+        <button onclick="snakeDir('up')" class="snake-dpad"><i class="fa-solid fa-chevron-up"></i></button>
+        <div style="display:flex;gap:8px;">
+          <button onclick="snakeDir('left')" class="snake-dpad"><i class="fa-solid fa-chevron-left"></i></button>
+          <button onclick="snakeDir('down')" class="snake-dpad"><i class="fa-solid fa-chevron-down"></i></button>
+          <button onclick="snakeDir('right')" class="snake-dpad"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GAME WORD GUESS ============ -->
+  <div class="game-play-screen" id="screenWordGuess" style="overflow-y:auto;">
+    <div class="game-top-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('wordguess')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div class="game-embed-container" style="max-width:360px;padding-bottom:20px;">
+      <h2><i class="fa-solid fa-spell-check"></i> Word Guess</h2>
+      <div class="game-status" id="wgStatus">Tebak kata 5 huruf! (6 kesempatan)</div>
+      <div id="wgBoard" style="display:flex;flex-direction:column;gap:5px;margin:14px 0;align-items:center;"></div>
+      <div id="wgKeyboard" style="display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:8px;"></div>
+      <button class="btn-reset-game" onclick="initWordGuess()" style="margin-top:14px;"><i class="fa-solid fa-rotate-right"></i> Kata Baru</button>
+    </div>
+  </div>
+
+  <!-- ============ POPUP PROFIL ============ -->
+  <div class="custom-popup" id="profilePopup">
+    <div class="popup-box profile-card">
+      <div class="popup-header-bar">
+        <h3 class="profile-title">Profil Anda</h3>
+        <button class="popup-close-x" onclick="hideProfilePopup()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="avatar-wrapper" onclick="triggerFileSelect()">
+        <img src="https://www.w3schools.com/howto/img_avatar.png" id="profileImageDisplay" alt="Avatar">
+        <div class="avatar-overlay">
+          <i class="fa-solid fa-camera"></i>
+          <span>Ganti Foto</span>
+        </div>
+      </div>
+      <input type="file" id="hiddenFileInput" accept="image/*" onchange="loadNewProfileImage(event)" style="display: none;">
+      <div class="profile-info-group">
+        <label><i class="fa-solid fa-at"></i> Username Anda</label>
+        <div class="profile-username-badge">
+          <i class="fa-solid fa-circle-user"></i>
+          <span id="popupDisplayUser">username</span>
+        </div>
+      </div>
+      <button class="popup-btn close-profile-btn" onclick="hideProfilePopup()">
+        <i class="fa-solid fa-check"></i> SELESAI
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ POPUP SUPPORT ============ -->
+  <div class="custom-popup" id="supportPopup">
+    <div class="popup-box support-card">
+      <div class="popup-header-bar">
+        <h3 class="support-title"><i class="fa-solid fa-headset"></i> Contact Support</h3>
+        <button class="popup-close-x" onclick="hideSupportPopup()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="support-desc">
+        Hubungi tim developer untuk melaporkan kendala, bug, atau sistem yang tidak berfungsi.
+      </p>
+      <a href="https://wa.me/6285180828575?text=Halo%20KyyDev%2C%20ada%20yang%20ingin%20saya%20laporkan" target="_blank" class="support-btn wa-btn">
+        <i class="fa-brands fa-whatsapp"></i> Hubungi via WhatsApp
+      </a>
+      <a href="https://t.me/kyydev" target="_blank" class="support-btn tg-btn">
+        <i class="fa-brands fa-telegram"></i> Hubungi via Telegram
+      </a>
+      <button class="popup-btn cancel-btn" onclick="hideSupportPopup()">TUTUP</button>
+    </div>
+  </div>
+
+  <!-- ============ POPUP PENGATURAN ============ -->
+  <div class="custom-popup" id="settingsPopup">
+    <div class="popup-box settings-card">
+      <div class="popup-header-bar">
+        <h3 class="settings-title"><i class="fa-solid fa-gear"></i> Pengaturan</h3>
+        <button class="popup-close-x" onclick="hideSettingsPopup()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="settings-scroll-area">
+
+        <!-- TAMPILAN -->
+        <div class="settings-section-label"><i class="fa-solid fa-palette"></i> Tampilan</div>
+
+        <div class="setting-item row-layout">
+          <div class="setting-label-text">
+            <label><i class="fa-solid fa-moon"></i> Dark Mode</label>
+            <span>Tema gelap / terang</span>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="setDarkMode" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <label><i class="fa-solid fa-text-height"></i> Ukuran Teks</label>
+          <select id="setFontSize">
+            <option value="small">Kecil</option>
+            <option value="medium" selected>Sedang (Default)</option>
+            <option value="large">Besar</option>
+          </select>
+        </div>
+
+        <div class="setting-item row-layout">
+          <div class="setting-label-text">
+            <label><i class="fa-solid fa-gauge-high"></i> High Performance</label>
+            <span>Akselerasi render video bg</span>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="setHighPerf" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <!-- SISTEM -->
+        <div class="settings-section-label" style="margin-top:8px;"><i class="fa-solid fa-sliders"></i> Sistem</div>
+
+        <div class="setting-item">
+          <label><i class="fa-solid fa-server"></i> Region Server</label>
+          <select id="setServer">
+            <option value="Asia-SG">🌏 Asia (Singapore)</option>
+            <option value="Asia-ID">🇮🇩 Asia (Indonesia)</option>
+            <option value="US-West">🌎 US West (Oregon)</option>
+            <option value="Europe-UK">🌍 Europe (London)</option>
+          </select>
+        </div>
+
+        <div class="setting-item row-layout">
+          <div class="setting-label-text">
+            <label><i class="fa-solid fa-circle-play"></i> Player Online</label>
+            <span>Tampilkan status user online</span>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="setPlayerOn">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item row-layout">
+          <div class="setting-label-text">
+            <label><i class="fa-solid fa-bell"></i> Notifikasi</label>
+            <span>Aktifkan push alert sistem</span>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="setNotif" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item row-layout">
+          <div class="setting-label-text">
+            <label><i class="fa-solid fa-volume-high"></i> Efek Suara</label>
+            <span>Suara notifikasi & game</span>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="setSfx" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <!-- PRIVASI -->
+        <div class="settings-section-label" style="margin-top:8px;"><i class="fa-solid fa-shield-halved"></i> Privasi & Data</div>
+
+        <div class="setting-item row-layout">
+          <div class="setting-label-text">
+            <label><i class="fa-solid fa-chart-simple"></i> Kirim Statistik</label>
+            <span>Bantu improve aplikasi</span>
+          </div>
+          <label class="switch-toggle">
+            <input type="checkbox" id="setAnalytics">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <button class="settings-action-inline-btn" onclick="clearAppCache()">
+            <i class="fa-solid fa-broom"></i> Bersihkan Cache Aplikasi
+          </button>
+        </div>
+
+        <hr class="settings-divider">
+
+        <div class="about-app-section">
+          <h4><i class="fa-solid fa-circle-info"></i> Tentang Aplikasi</h4>
+          <div class="about-grid">
+            <span>Nama App</span><span>YNDX - Mobile Portal</span>
+            <span>Versi</span><span>v2.4.0-Beta</span>
+            <span>Build</span><span>2026.06.05</span>
+            <span>Developer</span><span>KyyDev & Team</span>
+          </div>
+          <p class="about-desc">Portal web mobile responsif untuk integrasi WhatsApp automation tools dan media game hiburan internal offline.</p>
+        </div>
+      </div>
+
+      <div class="settings-action-buttons">
+        <button class="popup-btn save-settings-btn" onclick="saveSystemSettings()">
+          <i class="fa-solid fa-floppy-disk"></i> SIMPAN
+        </button>
+        <button class="popup-btn cancel-settings-btn" onclick="hideSettingsPopup()">BATAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ POPUP HASIL / NOTIF ============ -->
+  <div class="popup" id="gamePopup">
+    <div class="popup-content">
+      <div class="popup-icon-area" id="popupIconArea">🎮</div>
+      <h2 id="popupText">Hasil Pertandingan</h2>
+      <button class="popup-close-btn" onclick="closePopup()">
+        <i class="fa-solid fa-check"></i> Lanjut
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ PANEL CEK KONEKSI ============ -->
+  <div class="tool-overlay-panel" id="networkPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeNetworkPanel()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="tool-panel-title"><i class="fa-solid fa-wifi"></i> Cek Koneksi</span>
+        <button class="tool-panel-refresh" id="netRefreshBtn" onclick="runNetworkScan()">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+      <div class="net-status-bar" id="netStatusBar">
+        <div class="net-status-dot" id="netStatusDot"></div>
+        <span id="netStatusText">Memeriksa...</span>
+      </div>
+      <div class="net-cards-grid">
+        <div class="net-card" id="ncardType">
+          <div class="net-card-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+          <div class="net-card-label">Tipe Jaringan</div>
+          <div class="net-card-value" id="nvalType">—</div>
+        </div>
+        <div class="net-card" id="ncardLatency">
+          <div class="net-card-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="net-card-label">Latency / Ping</div>
+          <div class="net-card-value" id="nvalLatency">—</div>
+        </div>
+        <div class="net-card" id="ncardSpeed">
+          <div class="net-card-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="net-card-label">Est. Kecepatan</div>
+          <div class="net-card-value" id="nvalSpeed">—</div>
+        </div>
+        <div class="net-card" id="ncardRTT">
+          <div class="net-card-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+          <div class="net-card-label">Downlink RTT</div>
+          <div class="net-card-value" id="nvalRTT">—</div>
+        </div>
+        <div class="net-card net-card-wide" id="ncardQuality">
+          <div class="net-card-icon"><i class="fa-solid fa-signal"></i></div>
+          <div class="net-card-label">Kualitas Koneksi</div>
+          <div class="net-quality-badge" id="nvalQuality">—</div>
+        </div>
+        <div class="net-card net-card-wide" id="ncardIP">
+          <div class="net-card-icon"><i class="fa-solid fa-globe"></i></div>
+          <div class="net-card-label">IP Publik</div>
+          <div class="net-card-value net-mono" id="nvalIP">Memuat...</div>
+        </div>
+      </div>
+      <div class="net-pingbar-section">
+        <div class="net-section-label"><i class="fa-solid fa-chart-simple"></i> Riwayat Ping (5 tes)</div>
+        <div class="net-pingbar-wrap" id="netPingBars">
+          <div class="net-pingbar-placeholder">Belum ada data</div>
+        </div>
+      </div>
+      <div class="net-scan-time" id="netScanTime">Belum pernah di-scan</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL CEK DEVICE ============ -->
+  <div class="tool-overlay-panel" id="devicePanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeDevicePanel()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="tool-panel-title"><i class="fa-solid fa-microchip"></i> Device Info</span>
+        <button class="tool-panel-refresh" id="devRefreshBtn" onclick="runDeviceScan()">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+      <div class="dev-hero-card" id="devHeroCard">
+        <div class="dev-hero-icon"><i class="fa-solid fa-mobile-screen-button" id="devHeroIconEl"></i></div>
+        <div class="dev-hero-info">
+          <div class="dev-hero-name" id="devHeroName">Memindai...</div>
+          <div class="dev-hero-os" id="devHeroOS">—</div>
+        </div>
+        <div class="dev-hero-badge" id="devHeroBadge">?</div>
+      </div>
+      <div class="dev-section-label"><i class="fa-solid fa-cpu"></i> Prosesor &amp; Memori</div>
+      <div class="dev-cards-grid">
+        <div class="dev-card">
+          <div class="dev-card-icon purple"><i class="fa-solid fa-microchip"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">CPU Cores</div>
+            <div class="dev-card-value" id="dvalCores">—</div>
+          </div>
+        </div>
+        <div class="dev-card">
+          <div class="dev-card-icon cyan"><i class="fa-solid fa-memory"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">RAM Device</div>
+            <div class="dev-card-value" id="dvalRAM">—</div>
+          </div>
+        </div>
+        <div class="dev-card dev-card-wide">
+          <div class="dev-card-icon orange"><i class="fa-solid fa-gauge-high"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">GPU / Renderer</div>
+            <div class="dev-card-value dev-small" id="dvalGPU">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="dev-section-label"><i class="fa-solid fa-battery-three-quarters"></i> Baterai &amp; Daya</div>
+      <div class="dev-battery-card" id="devBatteryCard">
+        <div class="dev-bat-top">
+          <span class="dev-bat-pct" id="dvalBatPct">—%</span>
+          <span class="dev-bat-status" id="dvalBatStatus">—</span>
+        </div>
+        <div class="dev-bat-bar-wrap">
+          <div class="dev-bat-bar" id="devBatBar"></div>
+        </div>
+        <div class="dev-bat-meta">
+          <span id="dvalBatTime">—</span>
+          <span id="dvalBatCharge">—</span>
+        </div>
+      </div>
+      <div class="dev-section-label"><i class="fa-solid fa-display"></i> Layar &amp; Browser</div>
+      <div class="dev-cards-grid">
+        <div class="dev-card">
+          <div class="dev-card-icon blue"><i class="fa-solid fa-expand"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">Resolusi Layar</div>
+            <div class="dev-card-value" id="dvalScreen">—</div>
+          </div>
+        </div>
+        <div class="dev-card">
+          <div class="dev-card-icon pink"><i class="fa-solid fa-sun"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">Pixel Ratio</div>
+            <div class="dev-card-value" id="dvalDPR">—</div>
+          </div>
+        </div>
+        <div class="dev-card">
+          <div class="dev-card-icon cyan"><i class="fa-solid fa-globe"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">Browser</div>
+            <div class="dev-card-value dev-small" id="dvalBrowser">—</div>
+          </div>
+        </div>
+        <div class="dev-card">
+          <div class="dev-card-icon orange"><i class="fa-solid fa-language"></i></div>
+          <div class="dev-card-body">
+            <div class="dev-card-label">Bahasa</div>
+            <div class="dev-card-value" id="dvalLang">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="dev-section-label"><i class="fa-solid fa-sliders"></i> Fitur &amp; Sensor</div>
+      <div class="dev-feature-grid" id="devFeatureGrid"></div>
+      <div class="net-scan-time" id="devScanTime">Belum pernah di-scan</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL TIKTOK DOWNLOADER ============ -->
+  <div class="tool-overlay-panel" id="tiktokPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeTiktokPanel()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="tool-panel-title"><i class="fa-brands fa-tiktok"></i> TikTok Downloader</span>
+        <div style="width:38px;"></div>
+      </div>
+
+      <div class="tiktok-hero-banner">
+        <div class="tiktok-logo-ring">
+          <i class="fa-brands fa-tiktok"></i>
+        </div>
+        <div class="tiktok-hero-text">
+          <span>Download Video TikTok</span>
+          <span class="tiktok-hero-sub">Tanpa watermark • Gratis</span>
+        </div>
+      </div>
+
+      <div class="tiktok-input-section">
+        <label class="field-label"><i class="fa-solid fa-link"></i> Link Video TikTok</label>
+        <div class="tiktok-input-wrap">
+          <input type="url" id="tiktokUrlInput" placeholder="https://www.tiktok.com/@user/video/..." autocomplete="off" inputmode="url">
+          <button class="tiktok-paste-btn" onclick="pasteTiktokUrl()" title="Paste">
+            <i class="fa-solid fa-paste"></i>
+          </button>
+        </div>
+        <button class="tiktok-search-btn" id="tiktokSearchBtn" onclick="fetchTiktokVideo()">
+          <i class="fa-solid fa-magnifying-glass"></i> Cari Video
+        </button>
+      </div>
+
+      <div class="tiktok-result-area" id="tiktokResultArea" style="display:none;">
+        <div class="tiktok-video-card">
+          <img id="tiktokThumb" src="" alt="Thumbnail" class="tiktok-thumb">
+          <div class="tiktok-video-meta">
+            <div class="tiktok-video-title" id="tiktokVideoTitle">-</div>
+            <div class="tiktok-video-author" id="tiktokVideoAuthor"><i class="fa-solid fa-user"></i> -</div>
+            <div class="tiktok-video-stats" id="tiktokVideoStats"></div>
+          </div>
+        </div>
+        <div class="tiktok-download-options">
+          <div class="tiktok-dl-label"><i class="fa-solid fa-download"></i> Pilihan Download</div>
+          <a id="tiktokDlNoWm" class="tiktok-dl-btn tiktok-dl-primary" href="#" target="_blank" rel="noopener">
+            <div class="tiktok-dl-btn-icon"><i class="fa-solid fa-video"></i></div>
+            <div class="tiktok-dl-btn-info">
+              <span>Video Tanpa Watermark</span>
+              <span class="tiktok-dl-sub">HD Quality</span>
+            </div>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+          <a id="tiktokDlAudio" class="tiktok-dl-btn tiktok-dl-audio" href="#" target="_blank" rel="noopener">
+            <div class="tiktok-dl-btn-icon"><i class="fa-solid fa-music"></i></div>
+            <div class="tiktok-dl-btn-info">
+              <span>Audio / MP3</span>
+              <span class="tiktok-dl-sub">Musik saja</span>
+            </div>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="tiktok-loading" id="tiktokLoading" style="display:none;">
+        <div class="tiktok-spinner"></div>
+        <span>Mengambil data video...</span>
+      </div>
+
+      <div class="tiktok-error-box" id="tiktokErrorBox" style="display:none;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="tiktokErrorMsg">Terjadi kesalahan.</span>
+      </div>
+
+      <div class="tiktok-info-note">
+        <i class="fa-solid fa-circle-info"></i>
+        Paste link dari TikTok, lalu tap <strong>Cari Video</strong>. Download akan dibuka di tab baru.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL TOP UP GAME ============ -->
+  <div class="tool-overlay-panel" id="topupPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeTopUpPanel()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="tool-panel-title"><i class="fa-solid fa-circle-dollar-to-slot"></i> Top Up Game</span>
+        <div style="width:38px;"></div>
+      </div>
+
+      <!-- Hero Banner -->
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#1a0533 0%,#6b21a8 50%,#ec4899 100%);">
+        <div class="tiktok-logo-ring" style="background:rgba(255,255,255,0.15);">
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <div class="tiktok-hero-text">
+          <span>Top Up Game Murah</span>
+          <span class="tiktok-hero-sub">Semua game • Proses cepat</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Pilih Game -->
+      <div id="topupStep1" class="topup-step">
+        <div class="topup-section-label"><i class="fa-solid fa-gamepad"></i> Pilih Game</div>
+        <div class="topup-search-wrap">
+          <i class="fa-solid fa-magnifying-glass topup-search-icon"></i>
+          <input type="text" id="topupSearchInput" placeholder="Cari game..." oninput="filterTopUpGames(this.value)" autocomplete="off">
+        </div>
+        <div class="topup-game-grid" id="topupGameGrid">
+          <!-- diisi JS -->
+        </div>
+      </div>
+
+      <!-- Step 2: Isi ID & Pilih Nominal -->
+      <div id="topupStep2" class="topup-step" style="display:none;">
+        <button class="topup-back-step-btn" onclick="topupGoStep(1)">
+          <i class="fa-solid fa-arrow-left"></i> Ganti Game
+        </button>
+
+        <div class="topup-selected-game-card" id="topupSelectedCard">
+          <div class="topup-sel-icon" id="topupSelIcon"></div>
+          <div class="topup-sel-info">
+            <div class="topup-sel-name" id="topupSelName">-</div>
+            <div class="topup-sel-sub" id="topupSelSub">-</div>
+          </div>
+        </div>
+
+        <div class="topup-section-label"><i class="fa-solid fa-id-card"></i> Masukkan ID Game</div>
+        <div class="tiktok-input-wrap">
+          <input type="text" id="topupUserId" placeholder="User ID / Nickname" autocomplete="off">
+        </div>
+        <div id="topupServerWrap" style="display:none;" class="tiktok-input-wrap" style="margin-top:10px;">
+          <input type="text" id="topupServerId" placeholder="Server ID (opsional)" autocomplete="off">
+        </div>
+
+        <div class="topup-section-label" style="margin-top:16px;"><i class="fa-solid fa-coins"></i> Pilih Nominal</div>
+        <div class="topup-nominal-grid" id="topupNominalGrid">
+          <!-- diisi JS -->
+        </div>
+      </div>
+
+      <!-- Step 3: Konfirmasi & Pembayaran -->
+      <div id="topupStep3" class="topup-step" style="display:none;">
+        <button class="topup-back-step-btn" onclick="topupGoStep(2)">
+          <i class="fa-solid fa-arrow-left"></i> Ganti Nominal
+        </button>
+
+        <div class="topup-section-label"><i class="fa-solid fa-receipt"></i> Ringkasan Order</div>
+        <div class="topup-summary-card">
+          <div class="topup-sum-row">
+            <span class="topup-sum-label">Game</span>
+            <span class="topup-sum-val" id="sumGame">-</span>
+          </div>
+          <div class="topup-sum-row">
+            <span class="topup-sum-label">User ID</span>
+            <span class="topup-sum-val" id="sumUserId">-</span>
+          </div>
+          <div class="topup-sum-row">
+            <span class="topup-sum-label">Item</span>
+            <span class="topup-sum-val" id="sumItem">-</span>
+          </div>
+          <div class="topup-sum-row">
+            <span class="topup-sum-label">Harga</span>
+            <span class="topup-sum-val topup-price-val" id="sumPrice">-</span>
+          </div>
+        </div>
+
+        <div class="topup-section-label"><i class="fa-solid fa-wallet"></i> Pilih Pembayaran</div>
+        <div class="topup-pay-grid">
+          <div class="topup-pay-item beta-pay" onclick="showTopUpBetaNotice()">
+            <i class="fa-solid fa-mobile-alt"></i>
+            <span>DANA</span>
+            <div class="beta-pay-badge">BETA</div>
+          </div>
+          <div class="topup-pay-item beta-pay" onclick="showTopUpBetaNotice()">
+            <i class="fa-solid fa-wallet"></i>
+            <span>GoPay</span>
+            <div class="beta-pay-badge">BETA</div>
+          </div>
+          <div class="topup-pay-item beta-pay" onclick="showTopUpBetaNotice()">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <span>OVO</span>
+            <div class="beta-pay-badge">BETA</div>
+          </div>
+          <div class="topup-pay-item beta-pay" onclick="showTopUpBetaNotice()">
+            <i class="fa-brands fa-shopify"></i>
+            <span>ShopeePay</span>
+            <div class="beta-pay-badge">BETA</div>
+          </div>
+          <div class="topup-pay-item beta-pay" onclick="showTopUpBetaNotice()">
+            <i class="fa-solid fa-building-columns"></i>
+            <span>Transfer Bank</span>
+            <div class="beta-pay-badge">BETA</div>
+          </div>
+          <div class="topup-pay-item beta-pay" onclick="showTopUpBetaNotice()">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>QRIS</span>
+            <div class="beta-pay-badge">BETA</div>
+          </div>
+        </div>
+
+        <div class="topup-beta-notice">
+          <i class="fa-solid fa-flask"></i>
+          <span>Fitur pembayaran masih <strong>BETA / Testing</strong>. Belum bisa diproses saat ini.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ PANEL QR CODE GENERATOR ============ -->
+  <div class="tool-overlay-panel" id="qrPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeQrPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-qrcode"></i> QR Code Generator</span>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);">
+        <div class="tiktok-logo-ring" style="background:rgba(255,255,255,0.15);"><i class="fa-solid fa-qrcode"></i></div>
+        <div class="tiktok-hero-text"><span>Buat QR Code Instan</span><span class="tiktok-hero-sub">Teks, Link, Nomor, Pesan</span></div>
+      </div>
+      <div class="tiktok-input-section">
+        <label class="field-label"><i class="fa-solid fa-keyboard"></i> Isi Konten QR</label>
+        <textarea id="qrTextInput" class="qr-textarea" placeholder="Ketik teks, link, nomor HP, atau pesan di sini..." rows="4"></textarea>
+        <div class="qr-type-row">
+          <button class="qr-type-btn active" onclick="setQrType(this,'text')"><i class="fa-solid fa-font"></i> Teks</button>
+          <button class="qr-type-btn" onclick="setQrType(this,'url')"><i class="fa-solid fa-link"></i> Link</button>
+          <button class="qr-type-btn" onclick="setQrType(this,'wa')"><i class="fa-brands fa-whatsapp"></i> WA</button>
+          <button class="qr-type-btn" onclick="setQrType(this,'phone')"><i class="fa-solid fa-phone"></i> Telepon</button>
+        </div>
+        <button class="tiktok-search-btn" onclick="generateQr()"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate QR</button>
+      </div>
+      <div id="qrResultArea" style="display:none;" class="qr-result-area">
+        <div class="qr-canvas-wrap"><canvas id="qrCanvas"></canvas></div>
+        <button class="qr-download-btn" onclick="downloadQr()"><i class="fa-solid fa-download"></i> Download QR Code</button>
+      </div>
+      <div class="tiktok-info-note"><i class="fa-solid fa-circle-info"></i> Ketik konten lalu tap <strong>Generate QR</strong> untuk membuat dan download QR code.</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL SOCIAL MEDIA DOWNLOADER ============ -->
+  <div class="tool-overlay-panel" id="sosmedPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeSosmedPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-photo-film"></i> Social Media DL</span>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);">
+        <div class="tiktok-logo-ring" style="background:rgba(255,255,255,0.15);"><i class="fa-solid fa-photo-film"></i></div>
+        <div class="tiktok-hero-text"><span>Download Konten Sosmed</span><span class="tiktok-hero-sub">Instagram, YouTube, TikTok</span></div>
+      </div>
+      <div class="sosmed-platform-tabs">
+        <button class="sosmed-tab active" id="stab-ig" onclick="switchSosmedTab('ig')"><i class="fa-brands fa-instagram"></i> Instagram</button>
+        <button class="sosmed-tab" id="stab-yt" onclick="switchSosmedTab('yt')"><i class="fa-brands fa-youtube"></i> YouTube</button>
+        <button class="sosmed-tab" id="stab-tt" onclick="switchSosmedTab('tt')"><i class="fa-brands fa-tiktok"></i> TikTok</button>
+      </div>
+      <div class="tiktok-input-section">
+        <label class="field-label" id="sosmedInputLabel"><i class="fa-brands fa-instagram"></i> Link Instagram</label>
+        <div class="tiktok-input-wrap">
+          <input type="url" id="sosmedUrlInput" placeholder="https://www.instagram.com/p/..." autocomplete="off" inputmode="url">
+          <button class="tiktok-paste-btn" onclick="pasteSosmedUrl()" title="Paste"><i class="fa-solid fa-paste"></i></button>
+        </div>
+        <button class="tiktok-search-btn" id="sosmedSearchBtn" onclick="fetchSosmedContent()"><i class="fa-solid fa-magnifying-glass"></i> Ambil Konten</button>
+      </div>
+      <div id="sosmedResultArea" style="display:none;" class="tiktok-result-area">
+        <div class="tiktok-video-card">
+          <img id="sosmedThumb" src="" alt="Thumbnail" class="tiktok-thumb">
+          <div class="tiktok-video-meta">
+            <div class="tiktok-video-title" id="sosmedTitle">-</div>
+            <div class="tiktok-video-author" id="sosmedAuthor"><i class="fa-solid fa-user"></i> -</div>
+          </div>
+        </div>
+        <div class="tiktok-download-options">
+          <div class="tiktok-dl-label"><i class="fa-solid fa-download"></i> Pilihan Download</div>
+          <a id="sosmedDlVideo" class="tiktok-dl-btn tiktok-dl-primary" href="#" target="_blank" rel="noopener">
+            <div class="tiktok-dl-btn-icon"><i class="fa-solid fa-video"></i></div>
+            <div class="tiktok-dl-btn-info"><span id="sosmedDlVideoLabel">Video / Foto</span><span class="tiktok-dl-sub">Kualitas terbaik</span></div>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+          <a id="sosmedDlAudio" class="tiktok-dl-btn tiktok-dl-audio" href="#" target="_blank" rel="noopener" style="display:none;">
+            <div class="tiktok-dl-btn-icon"><i class="fa-solid fa-music"></i></div>
+            <div class="tiktok-dl-btn-info"><span>Audio / MP3</span><span class="tiktok-dl-sub">Musik saja</span></div>
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+        </div>
+      </div>
+      <div class="tiktok-loading" id="sosmedLoading" style="display:none;"><div class="tiktok-spinner"></div><span>Mengambil konten...</span></div>
+      <div class="tiktok-error-box" id="sosmedErrorBox" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i><span id="sosmedErrorMsg">Terjadi kesalahan.</span></div>
+      <div class="tiktok-info-note"><i class="fa-solid fa-circle-info"></i> Pilih platform, paste link, lalu tap <strong>Ambil Konten</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL CEK NOMOR HP ============ -->
+  <div class="tool-overlay-panel" id="cekNomorPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeCekNomorPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-sim-card"></i> Cek Nomor HP</span>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#1a472a,#2d6a4f,#52b788);">
+        <div class="tiktok-logo-ring" style="background:rgba(255,255,255,0.15);"><i class="fa-solid fa-sim-card"></i></div>
+        <div class="tiktok-hero-text"><span>Cek Info Nomor HP</span><span class="tiktok-hero-sub">Operator, Lokasi, Valid/Tidak</span></div>
+      </div>
+      <div class="tiktok-input-section">
+        <label class="field-label"><i class="fa-solid fa-phone"></i> Nomor HP</label>
+        <div class="tiktok-input-wrap">
+          <input type="tel" id="nomorInput" placeholder="Contoh: 08123456789 atau 62812..." autocomplete="off" inputmode="numeric">
+        </div>
+        <button class="tiktok-search-btn" id="nomorSearchBtn" onclick="cekNomor()"><i class="fa-solid fa-magnifying-glass"></i> Cek Sekarang</button>
+      </div>
+      <div id="nomorResultArea" style="display:none;" class="info-result-area">
+        <div class="info-card-grid" id="nomorResultGrid"></div>
+      </div>
+      <div class="tiktok-loading" id="nomorLoading" style="display:none;"><div class="tiktok-spinner"></div><span>Mengecek nomor...</span></div>
+      <div class="tiktok-error-box" id="nomorErrorBox" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i><span id="nomorErrorMsg">Nomor tidak valid.</span></div>
+      <div class="tiktok-info-note"><i class="fa-solid fa-circle-info"></i> Masukkan nomor HP Indonesia lalu tap <strong>Cek Sekarang</strong>.</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL CEK IP ============ -->
+  <div class="tool-overlay-panel" id="cekIpPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeCekIpPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-network-wired"></i> Cek IP Address</span>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#0d1b2a,#1b3a5c,#00b4d8);">
+        <div class="tiktok-logo-ring" style="background:rgba(255,255,255,0.15);"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="tiktok-hero-text"><span>Info IP Address Kamu</span><span class="tiktok-hero-sub">IP Publik, ISP, Lokasi</span></div>
+      </div>
+      <div style="padding:0 4px;">
+        <button class="tiktok-search-btn" id="ipScanBtn" onclick="cekIp()" style="margin-top:14px;"><i class="fa-solid fa-satellite-dish"></i> Scan IP Sekarang</button>
+      </div>
+      <div id="ipResultArea" style="display:none;" class="info-result-area">
+        <div class="info-card-grid" id="ipResultGrid"></div>
+      </div>
+      <div class="tiktok-loading" id="ipLoading" style="display:none;"><div class="tiktok-spinner"></div><span>Mengambil info IP...</span></div>
+      <div class="tiktok-error-box" id="ipErrorBox" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i><span id="ipErrorMsg">Gagal mengambil IP.</span></div>
+      <div class="tiktok-info-note" style="margin-top:14px;"><i class="fa-solid fa-circle-info"></i> Tap tombol di atas untuk otomatis mendeteksi IP publik dan info jaringan kamu.</div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL CEK CUACA ============ -->
+  <div class="tool-overlay-panel" id="cuacaPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeCuacaPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-cloud-sun"></i> Cek Cuaca</span>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#0f4c75,#1b6ca8,#f6d365);">
+        <div class="tiktok-logo-ring" style="background:rgba(255,255,255,0.15);"><i class="fa-solid fa-cloud-sun"></i></div>
+        <div class="tiktok-hero-text"><span>Cuaca Real-Time</span><span class="tiktok-hero-sub">Suhu, Kelembaban, Kondisi</span></div>
+      </div>
+      <div class="tiktok-input-section">
+        <label class="field-label"><i class="fa-solid fa-location-dot"></i> Nama Kota</label>
+        <div class="tiktok-input-wrap">
+          <input type="text" id="cuacaInput" placeholder="Contoh: Jakarta, Bandung, Surabaya..." autocomplete="off">
+        </div>
+        <button class="tiktok-search-btn" id="cuacaSearchBtn" onclick="cekCuaca()"><i class="fa-solid fa-magnifying-glass"></i> Cek Cuaca</button>
+      </div>
+      <div id="cuacaResultArea" style="display:none;" class="cuaca-result-area">
+        <div class="cuaca-main-card" id="cuacaMainCard"></div>
+        <div class="info-card-grid" id="cuacaDetailGrid"></div>
+      </div>
+      <div class="tiktok-loading" id="cuacaLoading" style="display:none;"><div class="tiktok-spinner"></div><span>Mengambil data cuaca...</span></div>
+      <div class="tiktok-error-box" id="cuacaErrorBox" style="display:none;"><i class="fa-solid fa-triangle-exclamation"></i><span id="cuacaErrorMsg">Kota tidak ditemukan.</span></div>
+      <div class="tiktok-info-note"><i class="fa-solid fa-circle-info"></i> Ketik nama kota lalu tap <strong>Cek Cuaca</strong>. Data real-time.</div>
+    </div>
+  </div>
+
+  <!-- ============ GAME FLAPPY NEON ============ -->
+  <div class="game-play-screen catch-game-body" id="screenFlappy">
+    <div class="game-top-bar inline-catch-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('flappy')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div id="flappyGameArea" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;height:100%;padding-top:60px;">
+      <div style="display:flex;justify-content:space-between;width:300px;margin-bottom:8px;">
+        <span style="color:var(--cyan);font-weight:700;">⭐ Skor: <span id="flappyScore">0</span></span>
+        <span style="color:var(--magenta);font-weight:700;">🏆 Best: <span id="flappyBest">0</span></span>
+      </div>
+      <canvas id="flappyCanvas" width="300" height="400" style="border:2px solid var(--cyan);border-radius:12px;background:#07080f;box-shadow:0 0 20px rgba(0,229,255,0.2);display:block;touch-action:none;"></canvas>
+      <p style="color:var(--text-muted);font-size:0.8rem;margin-top:10px;">Tap / Klik layar untuk terbang!</p>
+    </div>
+  </div>
+
+  <!-- ============ GAME MEMORY MATCH ============ -->
+  <div class="game-play-screen" id="screenMemory" style="overflow-y:auto;">
+    <div class="game-top-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('memory')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div class="game-embed-container" style="max-width:380px;padding-bottom:20px;">
+      <h2><i class="fa-solid fa-brain"></i> Memory Match</h2>
+      <div id="memoryStatus" class="game-status">Temukan semua pasangan kartu!</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px;">
+        <span style="color:var(--cyan);font-size:0.9rem;">🎯 Langkah: <span id="memoryMoves">0</span></span>
+        <span style="color:var(--magenta);font-size:0.9rem;">⏱️ <span id="memoryTimer">00:00</span></span>
+        <span style="color:var(--green);font-size:0.9rem;">✅ <span id="memoryPairs">0</span>/8</span>
+      </div>
+      <div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:320px;margin:0 auto;"></div>
+      <button class="btn-reset-game" onclick="initMemoryGame()" style="margin-top:16px;"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+    </div>
+  </div>
+
+  <!-- ============ PANEL FAKE CHAT ============ -->
+  <div class="tool-overlay-panel" id="fakeChatPanel">
+    <div class="tool-panel-inner" style="padding-bottom:0;">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeFakeChatPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-brands fa-whatsapp"></i> Fake Chat - ikyy</span>
+        <div style="width:38px;"></div>
+      </div>
+
+      <!-- WA Header -->
+      <div class="fc-wa-header">
+        <div class="fc-wa-avatar" id="fcAvatarDisplay">
+          <img src="" id="fcAvatarImg" alt="" style="display:none;width:100%;height:100%;border-radius:50%;object-fit:cover;">
+          <span id="fcAvatarInitial">?</span>
+        </div>
+        <div class="fc-wa-contact">
+          <div class="fc-wa-name" id="fcContactNameDisplay">Nama Kontak</div>
+          <div class="fc-wa-status" id="fcContactStatusDisplay">online</div>
+        </div>
+        <div class="fc-wa-icons">
+          <i class="fa-solid fa-video" style="color:#fff;opacity:0.8;"></i>
+          <i class="fa-solid fa-phone" style="color:#fff;opacity:0.8;margin-left:16px;"></i>
+        </div>
+      </div>
+
+      <!-- Chat Messages Area -->
+      <div class="fc-chat-area" id="fcChatArea">
+        <div class="fc-date-divider"><span>Hari ini</span></div>
+        <!-- messages rendered here -->
+      </div>
+
+      <!-- Input Form -->
+      <div class="fc-input-section">
+        <!-- Config Row -->
+        <div class="fc-config-row" id="fcConfigRow">
+          <div class="fc-cfg-group">
+            <label class="fc-cfg-label">Nama Kontak</label>
+            <input id="fcContactName" class="fc-cfg-input" placeholder="Nama orang" value="ikyy" maxlength="30">
+          </div>
+          <div class="fc-cfg-group">
+            <label class="fc-cfg-label">Status</label>
+            <input id="fcContactStatus" class="fc-cfg-input" placeholder="online / last seen..." value="online" maxlength="40">
+          </div>
+          <div class="fc-cfg-group" style="flex-direction:row;align-items:center;gap:8px;flex:0;">
+            <label class="fc-cfg-label">Foto</label>
+            <button class="fc-upload-avatar-btn" onclick="document.getElementById('fcAvatarFileInput').click()"><i class="fa-solid fa-camera"></i></button>
+            <input type="file" id="fcAvatarFileInput" accept="image/*" style="display:none" onchange="loadFcAvatar(event)">
+          </div>
+          <button class="fc-cfg-apply-btn" onclick="applyFcConfig()"><i class="fa-solid fa-check"></i> Terapkan</button>
+        </div>
+
+        <!-- Message Composer -->
+        <div class="fc-composer-row">
+          <div class="fc-sender-toggle">
+            <button class="fc-sender-btn active" id="fcBtnSaya" onclick="setFcSender('saya')">Saya</button>
+            <button class="fc-sender-btn" id="fcBtnMereka" onclick="setFcSender('mereka')">Mereka</button>
+          </div>
+          <div class="fc-msg-row">
+            <input id="fcMsgInput" class="fc-msg-input" placeholder="Ketik pesan..." maxlength="500">
+            <button class="fc-send-btn" onclick="addFcMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+          <div class="fc-msg-actions-row">
+            <button class="fc-action-btn" onclick="addFcTyping()"><i class="fa-solid fa-ellipsis"></i> Typing</button>
+            <button class="fc-action-btn" onclick="addFcRead()"><i class="fa-solid fa-check-double"></i> Dibaca</button>
+            <button class="fc-action-btn fc-clear-btn" onclick="clearFcChat()"><i class="fa-solid fa-trash"></i> Hapus</button>
+            <button class="fc-action-btn fc-dl-btn" onclick="downloadFakeChat()"><i class="fa-solid fa-download"></i> Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PANEL BARCODE SCANNER ============ -->
+  <div class="tool-overlay-panel" id="barcodeScanPanel">
+    <div class="tool-panel-inner">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeBarcodeScanPanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-barcode"></i> Barcode Scanner</span>
+        <div style="width:38px;"></div>
+      </div>
+      <div class="tiktok-hero-banner" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+        <div class="tiktok-logo-ring" style="background:rgba(233,69,96,0.2);color:#e94560;"><i class="fa-solid fa-barcode"></i></div>
+        <div class="tiktok-hero-text"><span>Scan QR & Barcode</span><span class="tiktok-hero-sub">Kamera langsung • Auto detect</span></div>
+      </div>
+
+      <div style="padding:0 4px;">
+        <!-- Scanner View -->
+        <div class="bc-scanner-wrap" id="bcScannerWrap">
+          <video id="bcVideo" class="bc-video" autoplay muted playsinline></video>
+          <canvas id="bcCanvas" class="bc-canvas" style="display:none;"></canvas>
+          <div class="bc-scan-frame">
+            <div class="bc-corner bc-tl"></div>
+            <div class="bc-corner bc-tr"></div>
+            <div class="bc-corner bc-bl"></div>
+            <div class="bc-corner bc-br"></div>
+            <div class="bc-scan-line" id="bcScanLine"></div>
+          </div>
+          <div class="bc-camera-label" id="bcCameraLabel"><i class="fa-solid fa-camera"></i> Kamera belum aktif</div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <button class="tiktok-search-btn" id="bcStartBtn" onclick="startBcScanner()" style="flex:1;"><i class="fa-solid fa-camera"></i> Mulai Scan</button>
+          <button class="tiktok-search-btn" id="bcStopBtn" onclick="stopBcScanner()" style="flex:1;display:none;background:linear-gradient(135deg,#e94560,#c0392b);"><i class="fa-solid fa-stop"></i> Stop</button>
+        </div>
+
+        <!-- Result -->
+        <div id="bcResultArea" style="display:none;margin-top:14px;" class="bc-result-area">
+          <div class="bc-result-label"><i class="fa-solid fa-check-circle" style="color:#00e676;"></i> Hasil Scan</div>
+          <div class="bc-result-type" id="bcResultType">QR Code</div>
+          <div class="bc-result-value" id="bcResultValue">-</div>
+          <div class="bc-result-actions">
+            <button class="fc-action-btn" onclick="copyBcResult()"><i class="fa-solid fa-copy"></i> Salin</button>
+            <button class="fc-action-btn" onclick="openBcResult()" id="bcOpenBtn"><i class="fa-solid fa-external-link-alt"></i> Buka Link</button>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="bc-history-section" id="bcHistorySection" style="display:none;">
+          <div class="bc-result-label"><i class="fa-solid fa-history"></i> Riwayat Scan</div>
+          <div id="bcHistoryList"></div>
+          <button class="fc-action-btn fc-clear-btn" onclick="clearBcHistory()" style="margin-top:8px;"><i class="fa-solid fa-trash"></i> Hapus Riwayat</button>
+        </div>
+
+        <div class="tiktok-info-note" style="margin-top:14px;"><i class="fa-solid fa-circle-info"></i> Tap <strong>Mulai Scan</strong> untuk mengaktifkan kamera. Arahkan ke QR code atau barcode.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GAME NEON BREAKOUT ============ -->
+  <div class="game-play-screen catch-game-body" id="screenBreakout">
+    <div class="game-top-bar inline-catch-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('breakout')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding-top:60px;">
+      <div style="display:flex;justify-content:space-between;width:300px;margin-bottom:8px;">
+        <span style="color:var(--cyan);font-weight:700;">⭐ Skor: <span id="boScore">0</span></span>
+        <span style="color:var(--magenta);font-weight:700;">❤️ Nyawa: <span id="boLives">3</span></span>
+        <span style="color:var(--green);font-weight:700;">🏆 Best: <span id="boHigh">0</span></span>
+      </div>
+      <canvas id="boCanvas" width="300" height="400" style="border:2px solid #e040fb;border-radius:12px;background:#07080f;box-shadow:0 0 20px rgba(224,64,251,0.2);touch-action:none;"></canvas>
+      <div id="boOverlay" style="display:none;text-align:center;margin-top:16px;">
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="boMsg">Game Over!</p>
+        <button class="btn-reset-game" style="margin-top:10px;" onclick="initBreakout()"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GAME DODGE RUSH ============ -->
+  <div class="game-play-screen catch-game-body" id="screenDodge">
+    <div class="game-top-bar inline-catch-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('dodge')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding-top:60px;">
+      <div style="display:flex;justify-content:space-between;width:300px;margin-bottom:8px;">
+        <span style="color:var(--orange);font-weight:700;">⭐ Skor: <span id="dodgeScore">0</span></span>
+        <span style="color:var(--magenta);font-weight:700;">🏆 Best: <span id="dodgeHigh">0</span></span>
+      </div>
+      <canvas id="dodgeCanvas" width="300" height="400" style="border:2px solid #ff6b00;border-radius:12px;background:#07080f;box-shadow:0 0 20px rgba(255,107,0,0.2);touch-action:none;"></canvas>
+      <div id="dodgeOverlay" style="display:none;text-align:center;margin-top:16px;">
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="dodgeMsg">Game Over!</p>
+        <button class="btn-reset-game" style="margin-top:10px;" onclick="initDodge()"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GAME NUMBER GUESS ============ -->
+  <div class="game-play-screen" id="screenNumGuess" style="overflow-y:auto;">
+    <div class="game-top-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('numguess')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div class="game-embed-container" style="max-width:340px;padding-bottom:20px;">
+      <h2><i class="fa-solid fa-hashtag"></i> Number Guess</h2>
+      <div class="game-status" id="ngStatus">Tebak angka antara 1 - 100!</div>
+      <div style="margin:16px 0;text-align:center;">
+        <div id="ngHintText" style="color:var(--cyan);font-size:1rem;min-height:28px;font-weight:600;"></div>
+        <div id="ngAttempts" style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;">Percobaan: 0 / 10</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;">
+        <input id="ngInput" type="number" min="1" max="100" placeholder="Masukkan angka..." style="flex:1;padding:12px;background:#0d1117;border:1.5px solid #2a2a3a;border-radius:10px;color:#fff;font-size:1rem;outline:none;" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        <button onclick="submitNumGuess()" style="padding:0 18px;background:linear-gradient(135deg,#004080,#0080ff);border:none;border-radius:10px;color:#fff;font-size:1rem;cursor:pointer;font-weight:700;">Tebak</button>
+      </div>
+      <div id="ngHistory" style="max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+      <button class="btn-reset-game" onclick="initNumGuess()" style="margin-top:14px;"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME COLOR BLAST ============ -->
+  <div class="game-play-screen" id="screenColorBlast" style="overflow-y:auto;">
+    <div class="game-top-bar">
+      <button class="game-back-btn" onclick="backToGameMenu('colorblast')">
+        <i class="fa-solid fa-arrow-left"></i> Menu Game
+      </button>
+    </div>
+    <div class="game-embed-container" style="max-width:340px;padding-bottom:20px;">
+      <h2><i class="fa-solid fa-palette"></i> Color Blast</h2>
+      <div class="game-status" id="cbStatus">Tap warna yang sesuai dengan teks!</div>
+      <div style="margin:16px 0;text-align:center;">
+        <div id="cbPrompt" style="font-size:2rem;font-weight:900;color:#fff;text-shadow:0 0 16px currentColor;min-height:56px;"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;">
+          <span style="color:var(--cyan);font-weight:700;">⭐ Skor: <span id="cbScore">0</span></span>
+          <span id="cbTimer" style="color:var(--orange);font-weight:700;">⏱️ 30</span>
+          <span style="color:var(--magenta);font-weight:700;">🏆 Best: <span id="cbHigh">0</span></span>
+        </div>
+      </div>
+      <div id="cbOptions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;"></div>
+      <div id="cbResult" style="margin-top:12px;text-align:center;font-size:0.9rem;min-height:24px;font-weight:600;"></div>
+      <button class="btn-reset-game" onclick="initColorBlast()" style="margin-top:14px;"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+    </div>
+  </div>
+
+  <!-- ============ PANEL ANIME STREAMING ============ -->
+  <div class="tool-overlay-panel" id="animePanel">
+    <div class="tool-panel-inner" style="padding-bottom:0;">
+      <div class="tool-panel-topbar">
+        <button class="tool-panel-back" onclick="closeAnimePanel()"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="tool-panel-title"><i class="fa-solid fa-play-circle"></i> Anime Stream</span>
+        <div style="width:38px;"></div>
+      </div>
+
+      <!-- Anime Hero Banner -->
+      <div class="anime-hero-banner" id="animeHeroBanner">
+        <div class="anime-hero-overlay"></div>
+        <div class="anime-hero-content">
+          <div class="anime-hero-badge">🔥 TRENDING</div>
+          <div class="anime-hero-title" id="animeHeroTitle">Loading...</div>
+          <div class="anime-hero-meta" id="animeHeroMeta">-</div>
+          <button class="anime-hero-btn" onclick="playHeroAnime()">
+            <i class="fa-solid fa-play"></i> Tonton Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="anime-search-section">
+        <div class="anime-search-wrap">
+          <i class="fa-solid fa-magnifying-glass anime-search-icon"></i>
+          <input type="text" id="animeSearchInput" placeholder="Cari anime... (contoh: One Piece, Attack on Titan)" oninput="debounceAnimeSearch(this.value)" autocomplete="off">
+          <button class="anime-search-clear" onclick="clearAnimeSearch()" id="animeClearBtn" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="anime-filter-row">
+          <button class="anime-filter-btn active" id="flt-all" onclick="filterAnimeCategory('all')">Semua</button>
+          <button class="anime-filter-btn" id="flt-trending" onclick="filterAnimeCategory('trending')">🔥 Trending</button>
+          <button class="anime-filter-btn" id="flt-popular" onclick="filterAnimeCategory('popular')">⭐ Popular</button>
+          <button class="anime-filter-btn" id="flt-movie" onclick="filterAnimeCategory('movie')">🎬 Movie</button>
+        </div>
+      </div>
+
+      <!-- Anime Grid Results -->
+      <div class="anime-grid" id="animeGrid">
+        <!-- Anime cards rendered here -->
+      </div>
+
+      <!-- Loading -->
+      <div class="anime-loading" id="animeLoading">
+        <div class="anime-spinner"></div>
+        <span>Memuat anime...</span>
+      </div>
+
+      <!-- Error -->
+      <div class="anime-error-box" id="animeErrorBox" style="display:none;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="animeErrorMsg">Terjadi kesalahan.</span>
+      </div>
+
+      <div class="anime-info-note">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Data anime dari AniList API. Streaming via embed player. Kualitas 4K hanya untuk <strong>Dev/Admin</strong>.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ANIME PLAYER OVERLAY ============ -->
+  <div class="anime-player-overlay" id="animePlayerOverlay">
+    <div class="anime-player-topbar">
+      <button class="anime-player-back" onclick="closeAnimePlayer()">
+        <i class="fa-solid fa-arrow-left"></i> Kembali
+      </button>
+      <div class="anime-player-title" id="animePlayerTitle">-</div>
+      <div class="anime-quality-badge" id="animeQualityBadge">HD</div>
+    </div>
+
+    <div class="anime-player-wrap" id="animePlayerWrap">
+      <iframe id="animePlayerFrame" src="" frameborder="0" allowfullscreen scrolling="no" style="width:100%;height:100%;border:none;display:block;"></iframe>
+      <div class="anime-player-fallback" id="animePlayerFallback" style="display:none;">
+        <div class="anime-fallback-icon">📺</div>
+        <p>Player tidak tersedia untuk anime ini.</p>
+        <p class="anime-fallback-sub">Coba anime lain atau refresh halaman.</p>
+      </div>
+    </div>
+
+    <!-- Episode Selector -->
+    <div class="anime-episode-section" id="animeEpisodeSection">
+      <div class="anime-episode-label"><i class="fa-solid fa-list"></i> Pilih Episode</div>
+      <div class="anime-episode-grid" id="animeEpisodeGrid"></div>
+    </div>
+
+    <!-- Anime Info Panel -->
+    <div class="anime-detail-panel" id="animeDetailPanel">
+      <div class="anime-detail-thumb">
+        <img id="animeDetailImg" src="" alt="Anime Cover">
+      </div>
+      <div class="anime-detail-info">
+        <div class="anime-detail-title" id="animeDetailTitle">-</div>
+        <div class="anime-detail-meta" id="animeDetailMeta">-</div>
+        <div class="anime-detail-desc" id="animeDetailDesc">-</div>
+        <div class="anime-detail-tags" id="animeDetailTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
